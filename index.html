@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071426"><meta name="description" content="Daniel eFootball Collection: seu álbum digital de cartas eFootball."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=22"><title>Daniel eFootball Collection</title>
+  <link rel="stylesheet" href="styles.css?v=22"><link rel="stylesheet" href="overview.css?v=1"><title>Daniel eFootball Collection</title>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -32,21 +32,54 @@
       </header>
 
       <section class="page active" id="page-inicio">
-        <div class="welcome-row"><div><p class="eyebrow">SEU UNIVERSO DE CARTAS</p><h1>Daniel <span>eFootball</span></h1><p class="subheading">Sua coleção. Seu time. Sua história.</p></div><div class="season-chip"><span>✦</span> COLLECTION HUB <b>2026</b></div></div>
-        <section class="hero-panel">
-          <div class="hero-lights"></div><div class="hero-content"><div class="hero-kicker"><span></span> THE STADIUM IS YOURS</div><h2>Bem-vindo de<br><em>volta ao jogo.</em></h2><p>Gerencie suas cartas, acompanhe sua coleção e monte escalações com seus jogadores favoritos.</p><button class="primary-btn" data-go="colecao">EXPLORAR COLEÇÃO <span>↗</span></button></div>
-          <div class="hero-orb"><div class="orb-ring"></div><div class="orb-ball">⚽</div><div class="orb-caption">BUILD YOUR<br><b>LEGACY</b></div></div>
-          <div class="hero-bottom"><span>EST. 2026</span><span>PLAY • COLLECT • REPEAT</span><span>01 / 05</span></div>
-        </section>
-        <div class="section-heading"><div><p class="eyebrow">PAINEL DA COLEÇÃO</p><h2>Seu desempenho</h2></div><button class="text-btn" data-go="estatisticas">VER ESTATÍSTICAS ↗</button></div>
-        <div class="metric-grid">
-          <article class="metric-card"><div class="metric-icon blue">▤</div><span>CARTAS CADASTRADAS</span><strong id="metric-total">363</strong><small>Na base de dados</small></article>
-          <article class="metric-card"><div class="metric-icon gold">★</div><span>FAVORITAS</span><strong id="metric-favs">0</strong><small>Jogadores destacados</small></article>
-          <article class="metric-card"><div class="metric-icon green">✓</div><span>NA MINHA COLEÇÃO</span><strong id="metric-owned">0</strong><small>Cartas marcadas como obtidas</small></article>
-          <article class="metric-card"><div class="metric-icon purple">♜</div><span>TIPOS DE CARTA</span><strong id="metric-types">0</strong><small>Raridades diferentes</small></article>
+        <div class="welcome-row">
+          <div><p class="eyebrow">DANIEL eFOOTBALL COLLECTION</p><h1>O jogo é seu. <span>A coleção também.</span></h1><p class="subheading">Um acervo de cartas, raridades e histórias para construir temporada após temporada.</p></div>
+          <div class="season-chip"><span>✦</span> COLLECTION HUB <b>2026</b></div>
         </div>
-        <div class="section-heading recent-heading"><div><p class="eyebrow">VITRINE</p><h2>Cartas em destaque</h2></div><button class="text-btn" data-go="colecao">VER TODAS ↗</button></div>
-        <div class="featured-grid" id="featured-grid"></div>
+        <section class="overview-hero">
+          <img src="assets/overview-stadium.svg" alt="Estádio iluminado à noite, com um jogador diante do gramado" fetchpriority="high">
+          <div class="overview-hero-content">
+            <div class="overview-kicker">ACERVO DIGITAL • TEMPORADA 2026</div>
+            <h2>CADA CARTA<br><em>CONTA UMA HISTÓRIA.</em></h2>
+            <p>Reúna seus jogadores, descubra suas raridades e transforme sua coleção em um verdadeiro universo eFootball.</p>
+            <div class="overview-actions">
+              <button class="primary-btn" data-go="colecao">ENTRAR NA COLEÇÃO <span>↗</span></button>
+              <button class="outline-btn" data-go="elenco">MONTAR MEU ELENCO <span>↗</span></button>
+            </div>
+          </div>
+          <div class="overview-hero-stamp"><strong id="metric-total-stamp">363</strong><span>CARTAS NO ACERVO</span></div>
+          <div class="overview-hero-foot"><span>COLLECT WITH PURPOSE</span><span>BUILD YOUR LEGACY</span><span>EST. 2026</span></div>
+        </section>
+
+        <section class="overview-section">
+          <div class="overview-section-head"><div><p class="eyebrow">O TAMANHO DA SUA JORNADA</p><h2>Uma coleção em números</h2></div><button class="text-btn" data-go="estatisticas">PAINEL COMPLETO ↗</button></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-icon blue">▤</div><span>CARTAS CADASTRADAS</span><strong id="metric-total">363</strong><small>Jogadores no acervo</small></article>
+            <article class="metric-card"><div class="metric-icon gold">★</div><span>FAVORITAS</span><strong id="metric-favs">0</strong><small>Seus jogadores especiais</small></article>
+            <article class="metric-card"><div class="metric-icon green">✓</div><span>JÁ OBTIDAS</span><strong id="metric-owned">0</strong><small>Cartas que você conquistou</small></article>
+            <article class="metric-card"><div class="metric-icon purple">♜</div><span>TIPOS DE CARTA</span><strong id="metric-types">0</strong><small>Raridades representadas</small></article>
+          </div>
+        </section>
+
+        <section class="overview-section">
+          <div class="overview-section-head"><div><p class="eyebrow">O BRILHO DE CADA RARIDADE</p><h2>Cartas que fazem história</h2></div></div>
+          <div class="rarity-showcase">
+            <article class="rarity-tile epic"><span class="rarity-label">ÉPICOS</span><strong data-overview-count="epic">0</strong><small>RARIDADE LENDÁRIA</small></article>
+            <article class="rarity-tile showtime"><span class="rarity-label">SHOWTIME</span><strong data-overview-count="showtime">0</strong><small>MOMENTOS EXTRAORDINÁRIOS</small></article>
+            <article class="rarity-tile weekly"><span class="rarity-label">POTW • POTM • POTS • POTD</span><strong data-overview-count="weekly">0</strong><small>DESTAQUES E DESEMPENHO</small></article>
+            <article class="rarity-tile distinguished"><span class="rarity-label">DISTINGUIDOS</span><strong data-overview-count="distinguished">0</strong><small>JOGADORES EM EVIDÊNCIA</small></article>
+          </div>
+        </section>
+
+        <section class="overview-section">
+          <div class="section-heading recent-heading"><div><p class="eyebrow">VITRINE EXCLUSIVA</p><h2>Cartas em destaque</h2></div><button class="text-btn" data-go="colecao">EXPLORAR TODAS ↗</button></div>
+          <div class="featured-grid" id="featured-grid"></div>
+        </section>
+
+        <section class="overview-lower">
+          <article class="overview-manifesto"><p class="eyebrow">MAIS QUE CARTAS. UM UNIVERSO.</p><h3>SUA PAIXÃO PELO JOGO.<br><span>SEU LEGADO NA COLEÇÃO.</span></h3><p>Um espaço feito para reunir cada jogador, acompanhar a evolução do acervo, valorizar cartas especiais e criar escalações com a sua identidade. A coleção cresce. A história continua.</p></article>
+          <aside class="overview-shortcuts"><p class="eyebrow">SEU PRÓXIMO MOVIMENTO</p><button data-go="colecao"><span>ABRIR MINHA COLEÇÃO</span><span>↗</span></button><button data-go="elenco"><span>CRIAR UMA ESCALAÇÃO</span><span>↗</span></button><button data-go="estatisticas"><span>ANALISAR ESTATÍSTICAS</span><span>↗</span></button></aside>
+        </section>
       </section>
 
       <section class="page" id="page-colecao">
@@ -79,6 +112,6 @@
   <script src="app.js?v=22" defer></script>
   <script src="club-overrides.js?v=2" defer></script>
   <script src="club-name-fixes.js?v=1" defer></script>
-  <script src="squad-swap.js?v=1" defer></script>
+  <script src="squad-swap.js?v=1" defer></script>\n  <script src="overview.js?v=1" defer></script>
   <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(error=>console.warn("Falha ao registrar o modo offline:",error)));}</script>
 </body></html>
