@@ -132,3 +132,8 @@
 #page-elenco .library-card:disabled{opacity:.4;cursor:default}
 #page-elenco .drop-target{outline:2px solid #d7ee91;outline-offset:1px}
 @media(max-width:850px){#page-elenco .squad-layout{grid-template-columns:1fr}#page-elenco .pitch{height:460px;min-height:460px}}
+
+
+/* Cor do nome do país nas cartas. */
+.player-card .country-line{color:#fff;}
+.player-card.rarity-epico .country-line{color:#000;}
