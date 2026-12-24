@@ -3,7 +3,9 @@
   const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
   function update() {
     if (typeof players === "undefined" || !Array.isArray(players) || !players.length) return false;
-    const stamp = document.getElementById("metric-total-stamp");\n    if (stamp) stamp.textContent = players.length.toLocaleString("pt-BR");\n    const counts = {epic:0,showtime:0,weekly:0,distinguished:0};
+    const stamp = document.getElementById("metric-total-stamp");
+    if (stamp) stamp.textContent = players.length.toLocaleString("pt-BR");
+    const counts = {epic:0,showtime:0,weekly:0,distinguished:0};
     players.forEach(player => {
       const type = normalize(player.tipo);
       if (type === "EPICO" || type === "EPIC") counts.epic++;
