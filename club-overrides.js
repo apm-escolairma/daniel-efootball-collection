@@ -1,4 +1,4 @@
-// Corrige escudos de clubes ingleses que não são encontrados pelo resolvedor automático.
+// Correção de escudos ingleses com recuperação de imagens que falharam no primeiro carregamento.
 (() => {
   const badges = {
     "BOURNEMOUTH":349,"AFC BOURNEMOUTH":349,
@@ -12,26 +12,45 @@
     "COVENTRY":388,"COVENTRY CITY":388,
     "NEWCASTLE":361,"NEWCASTLE UNITED":361
   };
-  const repair = () => {
-    document.querySelectorAll(".club-unavailable[data-club], img[data-club]").forEach(el => {
-      const id = badges[el.dataset.club];
-      if (!id) return;
-      const src = `https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`;
-      if (el.tagName === "IMG") {
-        if (el.getAttribute("src") !== src) {
-          el.onerror = () => { el.style.display = "none"; el.dataset.failed = "1"; };
-          el.src = src;
-        }
+  const urls = id => [
+    `https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`,
+    `https://secure.espn.com/combiner/i?img=/i/teamlogos/soccer/500/${id}.png`
+  ];
+  function apply(el, id, key) {
+    const sources = urls(id);
+    let attempt = 0;
+    const showNext = () => {
+      if (attempt >= sources.length) {
+        el.style.display = "none";
+        el.dataset.failed = "1";
         return;
       }
-      const img = document.createElement("img");
-      img.className = el.dataset.cls || "club-badge";
-      img.alt = "Escudo de " + el.dataset.club;
-      img.dataset.club = el.dataset.club;
-      img.dataset.cls = img.className;
-      img.onerror = () => { img.style.display = "none"; img.dataset.failed = "1"; };
-      img.src = src;
-      el.replaceWith(img);
+      el.style.display = "";
+      el.dataset.failed = "0";
+      el.onerror = showNext;
+      el.src = sources[attempt++];
+    };
+    el.dataset.club = key;
+    showNext();
+  }
+  const repair = () => {
+    document.querySelectorAll(".club-unavailable[data-club], img[data-club]").forEach(el => {
+      const key = el.dataset.club;
+      const id = badges[key];
+      if (!id || el.dataset.repairing === "1") return;
+      if (el.tagName === "IMG" && el.dataset.overrideReady === "1") return;
+      el.dataset.repairing = "1";
+      let img = el;
+      if (el.tagName !== "IMG") {
+        img = document.createElement("img");
+        img.className = el.dataset.cls || "club-badge";
+        img.alt = "Escudo de " + key;
+        img.dataset.cls = img.className;
+        el.replaceWith(img);
+      }
+      img.dataset.overrideReady = "1";
+      apply(img, id, key);
+      delete img.dataset.repairing;
     });
   };
   repair();
