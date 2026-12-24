@@ -69,6 +69,8 @@
       swap(selected, dest);
       return;
     }
+    const libraryHint = document.querySelector('#lib-count');
+    if (libraryHint && libraryHint.textContent.startsWith('Selecionado:')) return;
     if (state[dest.kind][dest.index]) {
       selected = dest;
       clearMark();
