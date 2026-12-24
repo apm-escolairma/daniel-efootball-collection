@@ -76,3 +76,8 @@
  #page-inicio .metric-card{min-height:120px}
  #page-inicio .mini-card .player-art{height:140px}
 }
+/* Ajuste: apenas o total de cartas permanece na Visão Geral. */
+#page-inicio .metric-grid{grid-template-columns:minmax(190px,250px)}
+#page-inicio .metric-card{min-height:118px}
+#page-inicio .metric-card:first-child{border-color:#8b713f}
+#page-inicio .metric-card:first-child .metric-icon{background:#4b3920;color:#f5d17c}
