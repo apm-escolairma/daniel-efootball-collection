@@ -26,15 +26,31 @@
   }
   waitForData();
 
-  // Vitrine: últimas cinco cartas adicionadas, da mais recente para a mais antiga.
-  const latestNames = ["GERARD PIQUE","NICOLAS JACKSON","MARK VAN BOMMEL","ALEXSANDRO","D. CALVERT LEWIN"];
+  // Vitrine: últimas dez cartas adicionadas, da mais recente para a mais antiga.
+  // Lamine Yamal usa a carta Showtime id 197, com a pose junto à bandeira de escanteio.
+  const latestCards = [
+    {nome:"GERARD PIQUE"},
+    {nome:"NICOLAS JACKSON"},
+    {nome:"MARK VAN BOMMEL"},
+    {nome:"ALEXSANDRO"},
+    {nome:"D. CALVERT LEWIN"},
+    {nome:"AGUSTIN GIAY"},
+    {nome:"WOJCIECH SZCZESNY"},
+    {nome:"LAMINE YAMAL", id:197, tipo:"SHOWTIME"},
+    {nome:"DANGO OUATTARA"},
+    {nome:"DAVINSON SANCHEZ"}
+  ];
   function renderLatestCards() {
     if (typeof players === "undefined" || !Array.isArray(players)) return false;
     const grid = document.getElementById("featured-grid");
     if (!grid) return false;
-    const latest = latestNames.map(name => players.find(player => normalize(player.nome) === normalize(name))).filter(Boolean);
+    const latest = latestCards.map(item => players.find(player =>
+      normalize(player.nome) === normalize(item.nome) &&
+      (item.id == null || Number(player.id) === item.id) &&
+      (!item.tipo || normalize(player.tipo) === normalize(item.tipo))
+    )).filter(Boolean);
     if (latest.length) grid.innerHTML = latest.map(player => card(player, true)).join("");
-    return latest.length === latestNames.length;
+    return latest.length === latestCards.length;
   }
   if (typeof renderFeatured === "function") {
     renderFeatured = function() { renderLatestCards(); };
