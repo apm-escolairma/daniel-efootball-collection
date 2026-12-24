@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071426"><meta name="description" content="Daniel eFootball Collection: seu álbum digital de cartas eFootball.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20"><title>Daniel eFootball Collection</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Página inicial">
+        <span class="brand-mark"><span>e</span>F</span><span class="brand-copy"><b>DANIEL</b><small>eFOOTBALL COLLECTION</small></span>
+      </a>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-page="inicio"><i>⌂</i><span>Visão geral</span></button>
+        <button class="nav-item" data-page="colecao"><i>▤</i><span>Minha coleção</span><em id="nav-total">363</em></button>
+        <button class="nav-item" data-page="elenco"><i>⚽</i><span>Montar elenco</span></button>
+        <button class="nav-item" data-page="estatisticas"><i>▥</i><span>Estatísticas</span></button>
+      </nav>
+      <div class="side-label side-label-bottom">SISTEMA</div>
+      <nav class="side-nav"><button class="nav-item" data-page="configuracoes"><i>⚙</i><span>Configurações</span></button></nav>
+      <div class="sidebar-footer"><span class="live-dot"></span> COLEÇÃO PESSOAL <small>V4 + V5</small></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>eFOOTBALL</span><b>/</b><strong id="page-crumb">VISÃO GERAL</strong></div>
+        <div class="top-actions"><span class="sync-status"><i></i> BASE LOCAL</span><button class="avatar" title="Daniel">D</button></div>
+      </header>
+
+      <section class="page active" id="page-inicio">
+        <div class="welcome-row"><div><p class="eyebrow">SEU UNIVERSO DE CARTAS</p><h1>Daniel <span>eFootball</span></h1><p class="subheading">Sua coleção. Seu time. Sua história.</p></div><div class="season-chip"><span>✦</span> COLLECTION HUB <b>2026</b></div></div>
+        <section class="hero-panel">
+          <div class="hero-lights"></div><div class="hero-content"><div class="hero-kicker"><span></span> THE STADIUM IS YOURS</div><h2>Bem-vindo de<br><em>volta ao jogo.</em></h2><p>Gerencie suas cartas, acompanhe sua coleção e monte escalações com seus jogadores favoritos.</p><button class="primary-btn" data-go="colecao">EXPLORAR COLEÇÃO <span>↗</span></button></div>
+          <div class="hero-orb"><div class="orb-ring"></div><div class="orb-ball">⚽</div><div class="orb-caption">BUILD YOUR<br><b>LEGACY</b></div></div>
+          <div class="hero-bottom"><span>EST. 2026</span><span>PLAY • COLLECT • REPEAT</span><span>01 / 05</span></div>
+        </section>
+        <div class="section-heading"><div><p class="eyebrow">PAINEL DA COLEÇÃO</p><h2>Seu desempenho</h2></div><button class="text-btn" data-go="estatisticas">VER ESTATÍSTICAS ↗</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-icon blue">▤</div><span>CARTAS CADASTRADAS</span><strong id="metric-total">363</strong><small>Na base de dados</small></article>
+          <article class="metric-card"><div class="metric-icon gold">★</div><span>FAVORITAS</span><strong id="metric-favs">0</strong><small>Jogadores destacados</small></article>
+          <article class="metric-card"><div class="metric-icon green">✓</div><span>NA MINHA COLEÇÃO</span><strong id="metric-owned">0</strong><small>Cartas marcadas como obtidas</small></article>
+          <article class="metric-card"><div class="metric-icon purple">♜</div><span>TIPOS DE CARTA</span><strong id="metric-types">0</strong><small>Raridades diferentes</small></article>
+        </div>
+        <div class="section-heading recent-heading"><div><p class="eyebrow">VITRINE</p><h2>Cartas em destaque</h2></div><button class="text-btn" data-go="colecao">VER TODAS ↗</button></div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="page" id="page-colecao">
+        <div class="page-title-row"><div><p class="eyebrow">PLAYER DATABASE</p><h1>Minha <span>coleção</span></h1><p class="subheading">Explore, filtre e organize suas cartas.</p></div><div class="collection-count"><b id="collection-count">363</b><span>JOGADORES</span></div></div>
+        <div class="collection-toolbar"><label class="search-box"><span>⌕</span><input id="search" placeholder="Buscar jogador, time ou país..." autocomplete="off"></label><select id="filter-type"><option value="">Todos os tipos</option></select><select id="filter-position"><option value="">Todas as posições</option></select><select id="filter-league"><option value="">Todas as ligas</option></select><select id="filter-team"><option value="">Todos os times</option></select><select id="filter-country"><option value="">Todos os países</option></select><select id="sort-order" aria-label="Ordenar coleção"><option value="name">Nome: A a Z</option><option value="name-desc">Nome: Z a A</option><option value="rarity">Raridade</option><option value="team">Time</option><option value="country">País</option><option value="position">Posição</option></select><button class="filter-reset" id="reset-filters">LIMPAR</button></div>
+        <div class="collection-subbar"><span id="results-label">363 cartas encontradas</span><div class="collection-toggles"><label class="favorites-toggle"><input type="checkbox" id="only-favorites"> <span>★ Favoritos</span></label><label class="owned-toggle"><input type="checkbox" id="only-owned"> <span>✓ Já obtidas</span></label></div></div>
+        <div class="player-grid" id="player-grid"></div><div class="empty-state hidden" id="empty-state">Nenhum jogador encontrado com esses filtros.</div>
+      </section>
+
+      <section class="page" id="page-elenco">
+        <div class="page-title-row"><div><p class="eyebrow">SQUAD BUILDER</p><h1>Montar <span>elenco</span></h1><p class="subheading">Comece a desenhar seu time dos sonhos.</p></div></div>
+        <div class="saved-squads"><div><p class="eyebrow">ESCALAÇÕES SALVAS</p><h3>Meus times</h3></div><label>Nome do time<input id="squad-name" maxlength="60" placeholder="Ex.: Time principal"></label><button class="primary-btn" id="save-squad">SALVAR TIME</button><label>Times salvos<select id="saved-squad"><option value="">Selecione um time</option></select></label><button class="outline-btn" id="load-squad">CARREGAR</button><button class="outline-btn" id="delete-squad">EXCLUIR</button><small id="squad-feedback" role="status"></small></div>
+      <div class="squad-layout"><div class="pitch-wrap"><div class="pitch-top"><span>CAMPO PRINCIPAL</span><select id="formation"><option>4-3-3</option><option>4-2-3-1</option><option>4-4-2</option><option>3-5-2</option></select></div><div class="pitch" id="pitch"><div class="pitch-lines"><div class="center-circle"></div><div class="center-line"></div><div class="box-top"></div><div class="box-bottom"></div></div><div class="pitch-slots" id="pitch-slots"></div></div><p class="pitch-hint">Selecione uma posição para escolher um jogador da base.</p></div><aside class="squad-aside"><p class="eyebrow">SUA ESCALAÇÃO</p><h3>Banco de reservas</h3><div id="bench-slots" class="bench-slots"></div><div class="squad-summary" id="squad-summary">0/11 titulares preenchidos</div><button class="outline-btn" id="clear-squad">LIMPAR ESCALAÇÃO</button></aside></div>
+      </section>
+
+      <section class="page" id="page-estatisticas">
+        <div class="page-title-row"><div><p class="eyebrow">COLLECTION ANALYTICS</p><h1>Estatísticas <span>da coleção</span></h1><p class="subheading">Uma visão geral das cartas cadastradas.</p></div></div>
+        <div class="stats-overview" id="stats-overview"></div><div class="stats-columns"><article class="data-panel"><div class="panel-head"><h3>Cartas por raridade</h3><span>TIPOS</span></div><div id="type-bars"></div></article><article class="data-panel"><div class="panel-head"><h3>Cartas por posição</h3><span>POSIÇÕES</span></div><div id="position-bars"></div></article><article class="data-panel"><div class="panel-head"><h3>Clubes com mais cartas</h3><span>TIMES</span></div><div id="team-bars"></div></article><article class="data-panel"><div class="panel-head"><h3>Países representados</h3><span>PAÍSES</span></div><div id="country-bars"></div></article><article class="data-panel"><div class="panel-head"><h3>Ligas Representadas</h3><span>LIGAS</span></div><div id="league-bars"></div></article></div>
+      </section>
+
+      <section class="page" id="page-configuracoes">
+        <div class="page-title-row"><div><p class="eyebrow">APP PREFERENCES</p><h1>Configura<span>ções</span></h1><p class="subheading">Gerencie seus dados e futuras atualizações.</p></div></div>
+        <div class="settings-grid"><article class="data-panel"><div class="panel-head"><h3>Backup da coleção</h3><span>LOCAL</span></div><p>Exporte seus favoritos, cartas obtidas e escalação para guardar uma cópia de segurança.</p><button class="primary-btn" id="export-backup">EXPORTAR BACKUP ↓</button><label class="outline-btn file-label">IMPORTAR BACKUP ↑<input type="file" id="import-backup" accept="application/json"></label></article><article class="data-panel"><div class="panel-head"><h3>Base de jogadores</h3><span>V41</span></div><p>Base com 363 jogadores, bandeiras locais e escudos integrados à interface. A coleção pessoal permanece salva separadamente no aparelho.</p><div class="data-info"><span>Jogadores</span><b>363</b></div><div class="data-info"><span>Origem</span><b>Álbum V41</b></div><div class="data-info"><span>Próxima etapa</span><b class="pending">Importar para GitHub</b></div></article></div>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navegação móvel"><button class="active" data-page="inicio"><i>⌂</i><span>Início</span></button><button data-page="colecao"><i>▤</i><span>Cartas</span></button><button data-page="elenco"><i>⚽</i><span>Elenco</span></button><button data-page="estatisticas"><i>▥</i><span>Dados</span></button></nav>
+  <dialog id="player-modal" class="player-modal"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></dialog>
+  <dialog id="picker-modal" class="picker-modal"><button class="modal-close" id="picker-close">×</button><p class="eyebrow">ESCOLHER JOGADOR</p><h2>Adicionar ao elenco</h2><input id="picker-search" placeholder="Buscar jogador..."><div class="picker-filters"><select id="picker-position"><option value="">Todas as posições</option></select><select id="picker-team"><option value="">Todos os times</option></select><select id="picker-type"><option value="">Todos os tipos</option></select><select id="picker-country"><option value="">Todos os países</option></select></div><button class="picker-remove hidden" id="picker-remove">REMOVER DESTA POSIÇÃO</button><div id="picker-results"></div></dialog>
+  <script src="app.js?v=20" defer></script>
+</body></html>
