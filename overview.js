@@ -25,4 +25,24 @@
     requestAnimationFrame(waitForData);
   }
   waitForData();
+
+  // Vitrine: últimas cinco cartas adicionadas, da mais recente para a mais antiga.
+  const latestNames = ["GERARD PIQUE","NICOLAS JACKSON","MARK VAN BOMMEL","ALEXSANDRO","D. CALVERT LEWIN"];
+  function renderLatestCards() {
+    if (typeof players === "undefined" || !Array.isArray(players)) return false;
+    const grid = document.getElementById("featured-grid");
+    if (!grid) return false;
+    const latest = latestNames.map(name => players.find(player => normalize(player.nome) === normalize(name))).filter(Boolean);
+    if (latest.length) grid.innerHTML = latest.map(player => card(player, true)).join("");
+    return latest.length === latestNames.length;
+  }
+  if (typeof renderFeatured === "function") {
+    renderFeatured = function() { renderLatestCards(); };
+  }
+  let latestAttempts = 0;
+  function waitForLatest() {
+    if (renderLatestCards() || latestAttempts++ > 180) return;
+    requestAnimationFrame(waitForLatest);
+  }
+  waitForLatest();
 })();
