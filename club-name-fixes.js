@@ -14,11 +14,15 @@
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\s+/g, " ").trim().toUpperCase();
 
-  // app.js atribui EMBEDDED_PLAYERS a players antes de seu primeiro await.
   if (typeof players !== "undefined" && Array.isArray(players)) {
     players.forEach(player => {
       const canonical = aliases.get(normalize(player.time));
       if (canonical) player.time = canonical;
     });
+    // Recria os filtros e as áreas que exibem o nome do clube já corrigido.
+    if (typeof fillFilters === "function") fillFilters();
+    if (typeof renderCollection === "function") renderCollection();
+    if (typeof renderFeatured === "function") renderFeatured();
+    if (typeof renderSquad === "function") renderSquad();
   }
 })();
