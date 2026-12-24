@@ -107,3 +107,28 @@
 #page-inicio #featured-grid .mini-card.rarity-distinguido strong,
 #page-inicio #featured-grid .mini-card.rarity-distinguido small,
 #page-inicio #featured-grid .mini-card.rarity-distinguido .rarity{color:inherit;}
+
+
+/* Painel compacto: total e distribuição por raridade na mesma linha. */
+#page-inicio .metric-grid.rarity-metrics{display:grid;grid-template-columns:1.12fr repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+#page-inicio .rarity-metrics .metric-card{min-width:0;min-height:132px;padding:16px 14px}
+#page-inicio .rarity-metrics .metric-card>span{font-size:8px;letter-spacing:1px;line-height:1.35;min-height:23px}
+#page-inicio .rarity-metrics .metric-card>strong{font-size:34px}
+#page-inicio .rarity-metrics .metric-card>small{font-size:8px;letter-spacing:.35px}
+#page-inicio .rarity-metrics .metric-card .metric-icon{width:29px;height:29px;margin-bottom:9px;display:grid;place-items:center;border-radius:8px;font-weight:900}
+#page-inicio .rarity-metrics .total-metric{border-color:#8b713f}
+#page-inicio .rarity-metrics .total-metric .metric-icon{background:#4b3920;color:#f5d17c}
+#page-inicio .rarity-metrics .epic{border-color:#9b7842;background:linear-gradient(145deg,#3b2c19,#151b25 76%)}
+#page-inicio .rarity-metrics .epic .metric-icon{background:#5a421e;color:#f4d27d}
+#page-inicio .rarity-metrics .epic>strong{color:#f4d27d}
+#page-inicio .rarity-metrics .showtime{border-color:#397eb0;background:linear-gradient(145deg,#102e4d,#101a2b 76%)}
+#page-inicio .rarity-metrics .showtime .metric-icon{background:#123d62;color:#7bd8ff}
+#page-inicio .rarity-metrics .showtime>strong{color:#7bd8ff}
+#page-inicio .rarity-metrics .weekly{border-color:#367b5a;background:linear-gradient(145deg,#12392e,#101d28 76%)}
+#page-inicio .rarity-metrics .weekly .metric-icon{background:#15563b;color:#8df0a8}
+#page-inicio .rarity-metrics .weekly>strong{color:#8df0a8}
+#page-inicio .rarity-metrics .distinguished{border-color:#596879;background:linear-gradient(145deg,#303b49,#111a27 76%)}
+#page-inicio .rarity-metrics .distinguished .metric-icon{background:#465362;color:#d3dce7}
+#page-inicio .rarity-metrics .distinguished>strong{color:#d3dce7}
+@media(max-width:1050px){#page-inicio .metric-grid.rarity-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#page-inicio .metric-grid.rarity-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#page-inicio .rarity-metrics .metric-card{min-height:120px}}
