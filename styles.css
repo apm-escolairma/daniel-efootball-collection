@@ -74,15 +74,9 @@
 .tottenham-outline{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 1px 2px #0008)!important;}
 
 /* Identidade visual das cartas por raridade: aplicada na grade, nos destaques e na ficha aberta. */
-.player-card.rarity-epico,.mini-card.rarity-epico{background:linear-gradient(145deg,#FFE34D,#FFC400 70%,#B87900);border:1px solid #FFF1A6;color:#2B1A00;box-shadow:inset 0 0 0 1px #fff8c766}
-.player-card.rarity-showtime,.mini-card.rarity-showtime{background:linear-gradient(145deg,#03264D,#075A98 58%,#031936);border:1px solid #20CFFF;color:#F3FBFF;box-shadow:inset 0 0 0 1px #73eaff55,0 0 22px #007BCA35}
-.player-card.rarity-pot,.mini-card.rarity-pot{background:linear-gradient(145deg,#087A38,#005B2B 58%,#00351B);border:1px solid #39FF83;color:#F0FFF5;box-shadow:inset 0 0 0 1px #8CFFB455}
-.player-card.rarity-distinguido,.mini-card.rarity-distinguido{background:linear-gradient(145deg,#68727D,#3B444E 58%,#1B222A);border:1px solid #929DA8;color:#F2F5F8;box-shadow:inset 0 0 0 1px #dce3ea44}
-.player-card.rarity-epico strong,.player-card.rarity-epico small,.player-card.rarity-epico .rarity,.mini-card.rarity-epico strong,.mini-card.rarity-epico small,.mini-card.rarity-epico .rarity,
-.player-card.rarity-pot strong,.player-card.rarity-pot small,.player-card.rarity-pot .rarity,.mini-card.rarity-pot strong,.mini-card.rarity-pot small,.mini-card.rarity-pot .rarity,
-.player-card.rarity-distinguido strong,.player-card.rarity-distinguido small,.player-card.rarity-distinguido .rarity,.mini-card.rarity-distinguido strong,.mini-card.rarity-distinguido small,.mini-card.rarity-distinguido .rarity{color:inherit}
-.player-card.rarity-showtime strong,.player-card.rarity-showtime small,.player-card.rarity-showtime .rarity,.mini-card.rarity-showtime strong,.mini-card.rarity-showtime small,.mini-card.rarity-showtime .rarity{color:#fff}
-.player-card.rarity-epico .player-meta{color:#2B1A00}.player-card.rarity-pot .player-meta,.player-card.rarity-distinguido .player-meta{color:#F0FFF5}
+.player-card.player-card.rarity-epico,.mini-card.rarity-epico{border:3px solid #FFD700;box-shadow:0 0 0 1px #fff1a6,inset 0 0 0 1px #fff1a6,0 0 22px #FFD70055}
+.player-card.rarity-showtime,.mini-card.rarity-showtime{border:2px solid #16CFFF;box-shadow:0 0 0 1px #73eaff66,inset 0 0 0 1px #73eaff55,0 0 18px #007BCA45}
+
 .player-detail{padding:16px;border-radius:12px;transition:background .2s,border-color .2s}
 .player-detail.rarity-epico{background:linear-gradient(145deg,#FFE34D,#FFC400 70%,#B87900);border:1px solid #FFF1A6;color:#2B1A00;box-shadow:inset 0 0 0 1px #fff8c766}
 .player-detail.rarity-showtime{background:linear-gradient(145deg,#03264D,#075A98 58%,#031936);border:1px solid #20CFFF;color:#F3FBFF;box-shadow:inset 0 0 0 1px #73eaff55,0 0 22px #007BCA35}
