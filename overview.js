@@ -38,8 +38,7 @@
     {nome:"AGUSTIN GIAY"},
     {nome:"WOJCIECH SZCZESNY"},
     {nome:"LAMINE YAMAL", id:197, tipo:"SHOWTIME"},
-    {nome:"DANGO OUATTARA"},
-    {nome:"DAVINSON SANCHEZ"}
+    {nome:"DANGO OUATTARA"}
   ];
   function renderLatestCards() {
     if (typeof players === "undefined" || !Array.isArray(players)) return false;
