@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-label="Estádio de futebol à noite em atmosfera azul e dourada">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06101f"/><stop offset=".52" stop-color="#102d4b"/><stop offset="1" stop-color="#030914"/></linearGradient>
+ <linearGradient id="field" x2="0" y2="1"><stop stop-color="#1b7559"/><stop offset="1" stop-color="#062b28"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff5d4" stop-opacity=".95"/><stop offset=".18" stop-color="#6bc9ff" stop-opacity=".42"/><stop offset="1" stop-color="#5ebfff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#f7d98a"/><stop offset="1" stop-color="#b98739"/></linearGradient>
+ <linearGradient id="sil" x2="0" y2="1"><stop stop-color="#142b42"/><stop offset="1" stop-color="#020711"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="1600" height="760" fill="url(#bg)"/>
+<ellipse cx="1130" cy="190" rx="420" ry="190" fill="#1a79bb" opacity=".25" filter="url(#blur)"/>
+<path d="M0 310 Q800 -90 1600 270 L1600 520 Q800 260 0 520Z" fill="#08182b" stroke="#315778" stroke-width="5"/>
+<path d="M0 350 Q800 50 1600 340" fill="none" stroke="#77c8ff" stroke-opacity=".3" stroke-width="5"/>
+<path d="M0 395 Q800 120 1600 390" fill="none" stroke="#d9b66c" stroke-opacity=".35" stroke-width="3"/>
+<g fill="#d9efff">
+ <g opacity=".9"><circle cx="180" cy="240" r="5"/><circle cx="205" cy="232" r="4"/><circle cx="230" cy="225" r="5"/><circle cx="255" cy="220" r="4"/><circle cx="280" cy="215" r="5"/></g>
+ <g opacity=".95"><circle cx="880" cy="150" r="6"/><circle cx="910" cy="145" r="5"/><circle cx="940" cy="140" r="6"/><circle cx="970" cy="135" r="5"/><circle cx="1000" cy="130" r="6"/></g>
+ <g opacity=".9"><circle cx="1370" cy="210" r="5"/><circle cx="1395" cy="205" r="4"/><circle cx="1420" cy="200" r="5"/><circle cx="1445" cy="195" r="4"/><circle cx="1470" cy="190" r="5"/></g>
+</g>
+<g fill="url(#glow)" opacity=".75"><ellipse cx="240" cy="250" rx="250" ry="180"/><ellipse cx="940" cy="150" rx="290" ry="190"/><ellipse cx="1420" cy="210" rx="260" ry="180"/></g>
+<path d="M0 490 Q800 390 1600 480 L1600 760 0 760Z" fill="url(#field)"/>
+<path d="M0 540 Q800 450 1600 535" fill="none" stroke="#d8f3d7" stroke-opacity=".35" stroke-width="3"/>
+<path d="M800 470 L800 760 M800 610 m-95 0 a95 95 0 1 0 190 0 a95 95 0 1 0 -190 0" fill="none" stroke="#e1f4e8" stroke-opacity=".3" stroke-width="3"/>
+<path d="M0 680 L1600 680 M250 540 L250 760 M1350 540 L1350 760" stroke="#d7f3df" stroke-opacity=".13" stroke-width="2"/>
+<g opacity=".35" fill="#030b16"><path d="M0 420h1600v100H0z"/><path d="M0 440h1600v12H0z" fill="#5ca6d4"/></g>
+<g transform="translate(1120 265)">
+ <ellipse cx="105" cy="470" rx="180" ry="28" fill="#02070d" opacity=".6"/>
+ <path d="M66 75 Q105 42 145 75 L175 190 157 300 175 455 130 465 108 330 85 465 38 455 56 300 35 190Z" fill="url(#sil)" stroke="#31516d" stroke-width="4"/>
+ <path d="M68 82 Q105 104 143 82 L155 205 54 205Z" fill="#153a5b"/>
+ <path d="M66 83 Q105 102 145 83 L153 105 Q105 130 57 105Z" fill="url(#gold)" opacity=".8"/>
+ <path d="M63 205 L36 320 12 385 34 398 78 315 94 220 M146 205 L172 320 197 385 176 398 132 315 112 220" fill="#0a1728" stroke="#2d4d68" stroke-width="7"/>
+ <circle cx="105" cy="36" r="43" fill="#101e2d" stroke="#54728c" stroke-width="3"/>
+ <path d="M65 25 Q70 -28 118 -9 Q149 2 147 42 Q122 20 94 17 Q82 36 65 25" fill="#07101c"/>
+ <path d="M52 455 L86 455 92 484 34 484 Q25 474 52 455 M130 455 L165 455 185 484 122 484Z" fill="#020711"/>
+</g>
+<g fill="#f3ce7a" opacity=".8"><circle cx="80" cy="130" r="3"/><circle cx="350" cy="180" r="2"/><circle cx="720" cy="280" r="3"/><circle cx="1030" cy="350" r="2"/><circle cx="1510" cy="125" r="3"/></g>
+<rect width="1600" height="760" fill="url(#bg)" opacity=".08"/>
+</svg>
