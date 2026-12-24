@@ -29,6 +29,7 @@
   // Vitrine: últimas dez cartas adicionadas, da mais recente para a mais antiga.
   // Lamine Yamal usa a carta Showtime id 197, com a pose junto à bandeira de escanteio.
   const latestCards = [
+    {nome:"JHON ARIAS", id:365, tipo:"POTM"},
     {nome:"GERARD PIQUE"},
     {nome:"NICOLAS JACKSON"},
     {nome:"MARK VAN BOMMEL"},
