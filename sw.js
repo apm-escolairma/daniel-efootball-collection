@@ -1,4 +1,4 @@
-const CACHE='dec-visual-fix-32';
+const CACHE='dec-visual-fix-33';
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 
