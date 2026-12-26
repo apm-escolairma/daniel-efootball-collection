@@ -17,10 +17,12 @@
       tags.push('<span class="playstyle-chip defensive"><b>↓</b><span>'+escapeHtml(player.defensivo)+'</span></span>');
     }
     html = html.replace('<span class="rarity">', '<span class="rarity rarity-top">');
-    const rarityMatch = html.match(/<span class="rarity rarity-top">.*?<\\/span>/);
-    if (rarityMatch) {
-      html = html.replace(rarityMatch[0], '');
-      html = html.replace(/^(<article[^>]*>)/, '$1' + rarityMatch[0]);
+    const rarityStart = html.indexOf('<span class="rarity rarity-top">');
+    if (rarityStart >= 0) {
+      const rarityEnd = html.indexOf('</span>', rarityStart) + 7;
+      const rarityMarkup = html.slice(rarityStart, rarityEnd);
+      html = html.slice(0, rarityStart) + html.slice(rarityEnd);
+      html = html.replace(/^(<article[^>]*>)/, '$1' + rarityMarkup);
     }
     if (tags.length) {
       html = html.replace('</span></article>', '</span><div class="playstyle-row">'+tags.join('')+'</div></article>');
