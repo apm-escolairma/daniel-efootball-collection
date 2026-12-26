@@ -29,6 +29,8 @@
   // Vitrine: últimas dez cartas adicionadas, da mais recente para a mais antiga.
   // Lamine Yamal usa a carta Showtime id 197, com a pose junto à bandeira de escanteio.
   const latestCards = [
+    {nome:"TOM CAIRNEY", id:367, tipo:"DISTINGUIDO"},
+    {nome:"RODRI", id:366, tipo:"POTW"},
     {nome:"JHON ARIAS", id:365, tipo:"POTM"},
     {nome:"GERARD PIQUE"},
     {nome:"NICOLAS JACKSON"},
@@ -38,7 +40,6 @@
     {nome:"AGUSTIN GIAY"},
     {nome:"WOJCIECH SZCZESNY"},
     {nome:"LAMINE YAMAL", id:197, tipo:"SHOWTIME"},
-    {nome:"DANGO OUATTARA"}
   ];
   function renderLatestCards() {
     if (typeof players === "undefined" || !Array.isArray(players)) return false;
