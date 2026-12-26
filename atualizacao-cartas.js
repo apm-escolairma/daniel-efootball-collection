@@ -4,7 +4,7 @@
  function install(){
   if(typeof players==="undefined" || !Array.isArray(players) || !players.length || typeof renderCollection!=="function"){setTimeout(install,50);return;}
   let changed=false;
-  for(const card of cards){if(!players.some(p=>p.nome===card.nome)){players.push(card);changed=true;}}
+  for(const card of cards){if(!players.some(p=>p.id===card.id)){players.push(card);changed=true;}}
   if(!changed)return;
   if(typeof fillFilters==="function")fillFilters();
   if(typeof updateMetrics==="function")updateMetrics();
