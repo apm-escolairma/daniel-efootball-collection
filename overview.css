@@ -132,3 +132,20 @@
 #page-inicio .rarity-metrics .distinguished>strong{color:#d3dce7}
 @media(max-width:1050px){#page-inicio .metric-grid.rarity-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#page-inicio .metric-grid.rarity-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#page-inicio .rarity-metrics .metric-card{min-height:120px}}
+
+
+/* Identidade 2027: destaque do treinador e do time na capa. */
+.overview-hero h2{font-size:clamp(36px,4.2vw,56px);line-height:.94;margin:18px 0 20px;max-width:510px}
+.overview-featured{display:flex;align-items:stretch;gap:0;width:max-content;max-width:100%;margin:0 0 24px;border:1px solid #e5c57b55;border-radius:10px;background:linear-gradient(110deg,#071321d9,#10243ad9);box-shadow:0 10px 28px #0005;overflow:hidden;backdrop-filter:blur(6px)}
+.overview-featured-label{display:flex;align-items:center;padding:0 13px;color:#f0cc78;font-size:8px;font-weight:900;letter-spacing:1.4px;border-right:1px solid #e5c57b40}
+.overview-featured>div{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 15px}
+.overview-featured>div+div{border-left:1px solid #e5c57b30}
+.overview-featured small{color:#9eb2c5;font-size:7px;font-weight:900;letter-spacing:1.4px}
+.overview-featured strong{color:#f4f7fb;font-size:12px;font-weight:800;letter-spacing:.2px}
+@media(max-width:760px){
+ .overview-hero h2{font-size:39px;max-width:290px;margin:17px 0 18px}
+ .overview-featured{width:100%;margin-bottom:20px}
+ .overview-featured-label{padding:0 9px;font-size:7px;letter-spacing:.8px}
+ .overview-featured>div{padding:9px 10px;flex:1;min-width:0}
+ .overview-featured strong{font-size:11px}
+}
