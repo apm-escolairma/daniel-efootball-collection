@@ -39,7 +39,6 @@
     {nome:"D. CALVERT LEWIN"},
     {nome:"AGUSTIN GIAY"},
     {nome:"WOJCIECH SZCZESNY"},
-    {nome:"LAMINE YAMAL", id:197, tipo:"SHOWTIME"},
   ];
   function renderLatestCards() {
     if (typeof players === "undefined" || !Array.isArray(players)) return false;
