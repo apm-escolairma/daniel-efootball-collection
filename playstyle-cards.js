@@ -24,7 +24,7 @@
       html = html.slice(0, rarityStart) + html.slice(rarityEnd);
       html = html.replace(/^(<article[^>]*>)/, '$1' + rarityMarkup);
     }
-    if (tags.length) {
+    if (mini || tags.length) {
       html = html.replace('</article>', '<div class="playstyle-row">'+tags.join('')+'</div></article>');
     }
     return html;
