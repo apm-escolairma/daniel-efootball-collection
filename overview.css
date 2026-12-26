@@ -204,3 +204,47 @@
  .overview-hero-layout .overview-featured small{font-size:7px}
  .overview-hero-layout .overview-actions{flex-direction:column;align-items:flex-start}
 }
+
+
+/* Banner em três áreas: treinador, informações e estádio. */
+.overview-hero{min-height:390px;background:#071321}
+.overview-hero:before{background:linear-gradient(90deg,#050d19aa,#07132166 58%,#03091288)}
+.overview-hero-layout{display:grid;grid-template-columns:minmax(220px,27%) minmax(330px,43%) minmax(190px,30%);gap:0;align-items:stretch;padding:24px 28px 62px;min-height:390px}
+.overview-coach-photo{width:100%;height:100%;min-height:300px;max-height:350px;flex:none;border:1px solid #e5c57b;border-radius:14px;overflow:hidden;background:#071321;box-shadow:0 12px 30px #0009}
+.overview-coach-photo img{object-fit:contain;object-position:center center;background:#071321}
+.overview-hero-layout .overview-hero-content{max-width:none;padding:14px 25px;align-self:center}
+.overview-hero-layout .overview-kicker{font-size:8px;letter-spacing:1.5px}
+.overview-hero-layout .overview-hero h2{font-size:clamp(27px,2.7vw,38px);line-height:.98;max-width:360px;margin:12px 0 14px}
+.overview-hero-layout .overview-featured{margin-bottom:14px;gap:6px}
+.overview-hero-layout .overview-featured small{font-size:8px}
+.overview-hero-layout .overview-featured strong{font-size:15px}
+.overview-hero-layout .overview-division-badge{width:70px;height:70px;margin:0 0 12px 8px}
+.overview-hero-layout .overview-division-badge img{mix-blend-mode:screen}
+.overview-hero-layout .overview-actions{gap:7px}
+.overview-hero-layout .overview-actions button{font-size:10px;padding:9px 11px}
+.overview-stadium-panel{align-self:stretch;min-width:0;min-height:300px;margin:4px 0 4px 10px;border:1px solid #e5c57b66;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px #0008;background:#071321}
+.overview-stadium-panel img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center}
+@media(max-width:900px){
+ .overview-hero-layout{grid-template-columns:minmax(160px,30%) minmax(250px,1fr);padding:22px 20px 62px}
+ .overview-coach-photo{min-height:260px}
+ .overview-stadium-panel{grid-column:1/-1;min-height:120px;height:120px;margin:14px 0 0}
+ .overview-stadium-panel img{min-height:120px}
+}
+@media(max-width:600px){
+ .overview-hero{min-height:0}
+ .overview-hero-layout{grid-template-columns:108px minmax(0,1fr);gap:0;padding:20px 15px 70px}
+ .overview-coach-photo{min-height:185px;height:185px;border-radius:10px}
+ .overview-hero-layout .overview-hero-content{padding:4px 0 4px 13px}
+ .overview-hero-layout .overview-kicker{font-size:7px;letter-spacing:.8px}
+ .overview-hero-layout .overview-hero h2{font-size:25px;max-width:190px;margin:9px 0 11px}
+ .overview-hero-layout .overview-featured{flex-wrap:wrap;gap:4px;margin-bottom:10px}
+ .overview-hero-layout .overview-featured>div{min-width:0;padding:3px 6px 3px 0}
+ .overview-hero-layout .overview-featured>div+div{padding-left:6px}
+ .overview-hero-layout .overview-featured small{font-size:7px}
+ .overview-hero-layout .overview-featured strong{font-size:12px}
+ .overview-hero-layout .overview-division-badge{width:52px;height:52px;margin:0 0 8px 4px}
+ .overview-hero-layout .overview-actions{flex-direction:column;align-items:flex-start;gap:6px}
+ .overview-hero-layout .overview-actions button{font-size:8px;padding:8px 9px}
+ .overview-stadium-panel{grid-column:1/-1;height:105px;min-height:105px;margin:13px 0 0}
+ .overview-stadium-panel img{height:105px;min-height:105px}
+}
