@@ -137,3 +137,11 @@
 /* Cor do nome do país nas cartas. */
 .player-card .country-line{color:#fff;}
 .player-card.rarity-epico .country-line{color:#000;}
+
+/* V22: alinhamento dos nomes e cores dos países nas cartas da Vitrine. */
+.player-card strong,.mini-card strong{text-align:center;}
+.player-card .player-meta,.mini-card .player-meta{text-align:center;}
+.player-card .club-inline,.mini-card .club-inline{display:flex;justify-content:center;margin-left:auto;margin-right:auto;width:100%;}
+.player-card .club-inline>span:last-child,.mini-card .club-inline>span:last-child{text-align:center;}
+.mini-card .country-line{color:#fff;}
+.mini-card.rarity-epico .country-line{color:#000;}
