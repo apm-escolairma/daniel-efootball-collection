@@ -17,6 +17,11 @@
       tags.push('<span class="playstyle-chip defensive"><b>↓</b><span>'+escapeHtml(player.defensivo)+'</span></span>');
     }
     html = html.replace('<span class="rarity">', '<span class="rarity rarity-top">');
+    const rarityMatch = html.match(/<span class="rarity rarity-top">.*?<\\/span>/);
+    if (rarityMatch) {
+      html = html.replace(rarityMatch[0], '');
+      html = html.replace(/^(<article[^>]*>)/, '$1' + rarityMatch[0]);
+    }
     if (tags.length) {
       html = html.replace('</span></article>', '</span><div class="playstyle-row">'+tags.join('')+'</div></article>');
     }
@@ -43,7 +48,7 @@
   style.id = "playstyle-card-styles";
   style.textContent = `
     .mini-card{position:relative}
-    .rarity-top{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;display:inline-block;margin:0;padding:4px 9px;border-radius:20px;font-size:8px;line-height:1.1;font-weight:900;letter-spacing:.7px;white-space:nowrap;background:#071321c9;border:1px solid #ffffff66;color:#fff!important;text-shadow:0 1px 3px #0008;box-shadow:0 2px 8px #0005}
+    .rarity-top{position:relative;top:auto;left:auto;transform:none;z-index:1;display:table;margin:0 auto 7px;padding:4px 9px;border-radius:20px;font-size:8px;line-height:1.1;font-weight:900;letter-spacing:.7px;white-space:nowrap;background:#071321c9;border:1px solid #ffffff66;color:#fff!important;text-shadow:0 1px 3px #0008;box-shadow:0 2px 8px #0005}
     .rarity-epico .rarity-top{background:#FFE34D;border-color:#fff1a6;color:#2b1a00!important;text-shadow:none}
     .rarity-showtime .rarity-top{background:#03264d;border-color:#20cfff;color:#f3fbff!important}
     .rarity-pot .rarity-top{background:#00351b;border-color:#39ff83;color:#f0fff5!important}
