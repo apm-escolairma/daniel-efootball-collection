@@ -176,3 +176,31 @@
 @media(max-width:760px){
  .overview-division-badge{width:78px;height:78px;margin:0 0 18px 14px}
 }
+
+
+/* Foto do treinador ao lado das informações no banner inicial. */
+.overview-hero-layout{position:relative;z-index:2;display:flex;align-items:center;gap:30px;padding:38px 42px 66px}
+.overview-coach-photo{flex:0 0 218px;width:218px;height:270px;border:2px solid #e5c57b;border-radius:16px;overflow:hidden;background:#071321;box-shadow:0 14px 36px #0009,0 0 24px #e5c57b22}
+.overview-coach-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.overview-hero-layout .overview-hero-content{flex:1;min-width:0;max-width:620px;padding:0}
+@media(max-width:760px){
+ .overview-hero-layout{gap:14px;align-items:center;padding:30px 22px 72px}
+ .overview-coach-photo{flex:0 0 112px;width:112px;height:148px;border-radius:12px}
+ .overview-hero-layout .overview-hero-content{padding:0}
+ .overview-hero-layout .overview-hero h2{font-size:30px;max-width:230px;margin:12px 0 15px}
+ .overview-hero-layout .overview-featured{gap:0;max-width:100%;margin-bottom:14px}
+ .overview-hero-layout .overview-featured>div{padding:4px 8px 4px 0}
+ .overview-hero-layout .overview-featured>div+div{padding-left:8px}
+ .overview-hero-layout .overview-featured strong{font-size:13px}
+ .overview-hero-layout .overview-division-badge{width:58px;height:58px;margin:0 0 12px 8px}
+ .overview-hero-layout .overview-actions{gap:7px}
+ .overview-hero-layout .overview-actions button{font-size:9px;padding:9px 10px}
+}
+@media(max-width:430px){
+ .overview-hero-layout{gap:10px;padding-left:17px;padding-right:17px}
+ .overview-coach-photo{flex-basis:94px;width:94px;height:132px}
+ .overview-hero-layout .overview-hero h2{font-size:26px;max-width:190px}
+ .overview-hero-layout .overview-featured strong{font-size:12px}
+ .overview-hero-layout .overview-featured small{font-size:7px}
+ .overview-hero-layout .overview-actions{flex-direction:column;align-items:flex-start}
+}
