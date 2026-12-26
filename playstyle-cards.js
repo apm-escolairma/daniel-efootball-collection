@@ -1,0 +1,57 @@
+/* Exibe os estilos de jogo nas cartinhas, no padrão da versão HTML 11. */
+(function(){
+  if (typeof card !== "function") return;
+
+  const escapeHtml = value => String(value || "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+
+  const originalCard = card;
+  card = function(player, mini){
+    let html = originalCard(player, mini);
+    const tags = [];
+    if (player.ofensivo) {
+      tags.push('<span class="playstyle-chip offensive"><b>↑</b><span>'+escapeHtml(player.ofensivo)+'</span></span>');
+    }
+    if (player.defensivo) {
+      tags.push('<span class="playstyle-chip defensive"><b>↓</b><span>'+escapeHtml(player.defensivo)+'</span></span>');
+    }
+    if (tags.length) {
+      html = html.replace('<span class="rarity">', '<div class="playstyle-row">'+tags.join('')+'</div><span class="rarity">');
+    }
+    return html;
+  };
+
+  if (typeof playerDetail === "function") {
+    const originalDetail = playerDetail;
+    playerDetail = function(player){
+      let html = originalDetail(player);
+      if (player.ofensivo) {
+        html = html.replace(/<br><b>Estilo ofensivo:<\/b> ([^<]*)/,
+          '<br><span class="detail-playstyle offensive"><b>↑ Estilo ofensivo:</b> $1</span>');
+      }
+      if (player.defensivo) {
+        html = html.replace(/<br><b>Estilo defensivo:<\/b> ([^<]*)/,
+          '<br><span class="detail-playstyle defensive"><b>↓ Estilo defensivo:</b> $1</span>');
+      }
+      return html;
+    };
+  }
+
+  const style = document.createElement("style");
+  style.id = "playstyle-card-styles";
+  style.textContent = `
+    .playstyle-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:5px 0 2px;min-height:0}
+    .playstyle-chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;max-width:100%;padding:3px 5px;border-radius:5px;font-size:7px;line-height:1.15;font-weight:800;letter-spacing:.1px;white-space:normal;text-align:center}
+    .playstyle-chip span{overflow-wrap:anywhere}
+    .playstyle-chip.offensive,.detail-playstyle.offensive{color:#ff7777}
+    .playstyle-chip.offensive{background:#7f202b55;border:1px solid #e34d5b99}
+    .playstyle-chip.defensive,.detail-playstyle.defensive{color:#78caff}
+    .playstyle-chip.defensive{background:#174d7955;border:1px solid #409fe899}
+    .detail-playstyle{display:inline-block;font-size:inherit}
+    .detail-playstyle b{font-weight:800}
+    .player-card .playstyle-row{padding:0 1px}
+    .mini-card .playstyle-chip{font-size:6.5px;padding:3px 4px}
+  `;
+  document.head.appendChild(style);
+})();
