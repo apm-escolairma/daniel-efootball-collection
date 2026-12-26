@@ -149,3 +149,22 @@
  .overview-featured>div{padding:9px 10px;flex:1;min-width:0}
  .overview-featured strong{font-size:11px}
 }
+
+
+/* Ajuste visual: treinador e time em evidência, sem rótulo geral. */
+.overview-hero h2{font-size:clamp(31px,3.55vw,47px);line-height:.96;margin:15px 0 18px;max-width:470px}
+.overview-featured{gap:10px;width:auto;max-width:470px;margin:0 0 24px;border:0;border-left:3px solid #f0cc78;border-radius:0;padding:4px 0 4px 15px;background:linear-gradient(90deg,#071321c9,#10243a55 82%,transparent);box-shadow:none;overflow:visible;backdrop-filter:none}
+.overview-featured-label{display:none}
+.overview-featured>div{gap:5px;padding:5px 17px 5px 0;min-width:145px}
+.overview-featured>div+div{border-left:1px solid #e5c57b55;padding-left:17px}
+.overview-featured small{color:#f0cc78;font-size:9px;letter-spacing:1.7px}
+.overview-featured strong{font-size:18px;font-weight:900;letter-spacing:.2px;text-shadow:0 2px 12px #000b}
+@media(max-width:760px){
+ .overview-hero h2{font-size:33px;max-width:260px;margin:15px 0 17px}
+ .overview-featured{width:max-content;max-width:100%;gap:0;padding-left:12px;margin-bottom:20px}
+ .overview-featured>div{padding:5px 12px 5px 0;min-width:0}
+ .overview-featured>div+div{padding-left:12px}
+ .overview-featured small{font-size:8px}
+ .overview-featured strong{font-size:15px}
+}
+#page-inicio #featured-grid .mini-card .playstyle-row{min-height:29px;align-content:center;margin:5px 0 2px}
