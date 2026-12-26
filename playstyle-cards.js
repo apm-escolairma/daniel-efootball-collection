@@ -25,7 +25,7 @@
       html = html.replace(/^(<article[^>]*>)/, '$1' + rarityMarkup);
     }
     if (tags.length) {
-      html = html.replace('</span></article>', '</span><div class="playstyle-row">'+tags.join('')+'</div></article>');
+      html = html.replace('</article>', '<div class="playstyle-row">'+tags.join('')+'</div></article>');
     }
     return html;
   };
