@@ -268,3 +268,6 @@
 /* Ícone da divisão sem fundo escuro */
 .overview-division-badge{background:transparent;isolation:auto;mix-blend-mode:screen}
 .overview-hero-layout .overview-division-badge img{mix-blend-mode:screen;filter:contrast(1.35) brightness(1.12);background:transparent}
+
+/* Ícone processado com transparência real */
+.overview-hero-layout .overview-division-badge,.overview-hero-layout .overview-division-badge img{mix-blend-mode:normal;background:transparent;filter:none}
