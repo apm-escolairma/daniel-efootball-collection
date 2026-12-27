@@ -62,6 +62,8 @@
     .playstyle-chip.offensive{background:#7f202b55;border:1px solid #e34d5b99}
     .playstyle-chip.defensive,.detail-playstyle.defensive{color:#78caff}
     .playstyle-chip.defensive{background:#174d7955;border:1px solid #409fe899}
+    .rarity-epico .playstyle-chip.offensive{color:#8b101b;background:#ffe8dfbb;border-color:#a32a32}
+    .rarity-epico .playstyle-chip.defensive{color:#003d80;background:#e2efffbb;border-color:#145da0}
     .detail-playstyle{display:inline-block;font-size:inherit}
     .detail-playstyle b{font-weight:800}
     .player-card .playstyle-row{padding:0 1px}
