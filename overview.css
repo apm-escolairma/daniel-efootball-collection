@@ -248,3 +248,19 @@
  .overview-stadium-panel{grid-column:1/-1;height:135px;min-height:135px;margin:10px 0 0}
  .overview-stadium-panel img{height:135px;min-height:135px}
 }
+
+/* Imagem das cartas em todo o banner */
+.overview-hero{background:#071321 url("assets/overview-hero.png") center center / cover no-repeat}
+.overview-hero:before{background:linear-gradient(90deg,rgba(5,13,25,.92) 0%,rgba(7,19,33,.68) 35%,rgba(7,19,33,.18) 75%),linear-gradient(0deg,rgba(3,9,18,.55),transparent 45%)}
+.overview-hero:after{display:none}
+.overview-hero-layout{display:flex;align-items:center;min-height:420px;padding:30px 38px 62px}
+.overview-hero-layout .overview-hero-content{max-width:440px;padding:0}
+@media(max-width:900px){
+ .overview-hero-layout{min-height:360px;padding:24px 25px 58px}
+}
+@media(max-width:600px){
+ .overview-hero{min-height:360px;background-position:62% center}
+ .overview-hero-layout{min-height:360px;padding:20px 18px 56px}
+ .overview-hero-layout .overview-hero-content{padding:0;max-width:230px}
+ .overview-hero-layout .overview-hero h2{font-size:27px;max-width:220px}
+}
