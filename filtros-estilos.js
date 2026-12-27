@@ -34,8 +34,14 @@
       if(total)total.textContent=count;
       if(empty)empty.classList.toggle('hidden',count>0);
     };
+    ['#filter-type','#filter-position','#filter-league','#filter-team','#filter-country','#only-favorites','#only-owned','#sort-order'].forEach(selector=>{
+      const el=document.querySelector(selector);
+      if(el)el.addEventListener('change',renderCollection);
+    });
     offensive.addEventListener('change',renderCollection);
     defensive.addEventListener('change',renderCollection);
+    const reset=document.getElementById('reset-filters');
+    if(reset)reset.addEventListener('click',()=>setTimeout(renderCollection,0));
     renderCollection();
   }
   setup();
