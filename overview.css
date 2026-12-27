@@ -264,3 +264,7 @@
  .overview-hero-layout .overview-hero-content{padding:0;max-width:230px}
  .overview-hero-layout .overview-hero h2{font-size:27px;max-width:220px}
 }
+
+/* Ícone da divisão sem fundo escuro */
+.overview-division-badge{background:transparent;isolation:auto;mix-blend-mode:screen}
+.overview-hero-layout .overview-division-badge img{mix-blend-mode:screen;filter:contrast(1.35) brightness(1.12);background:transparent}
