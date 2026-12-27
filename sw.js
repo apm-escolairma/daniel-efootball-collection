@@ -1,4 +1,4 @@
-const CACHE='dec-visual-fix-48';
+const CACHE='dec-playstyle-filters-1';
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 
