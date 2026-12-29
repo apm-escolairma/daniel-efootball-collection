@@ -26,40 +26,47 @@
   }
   waitForData();
 
-  // Vitrine: últimas dez cartas adicionadas, da mais recente para a mais antiga.
-  // Lamine Yamal usa a carta Showtime id 197, com a pose junto à bandeira de escanteio.
-  const latestCards = [
-    {nome:"MIKUNI KENNEDYEGBUS", id:100366, tipo:"POTM"},
-    {nome:"TOM CAIRNEY", id:367, tipo:"DISTINGUIDO"},
-    {nome:"RODRI", id:366, tipo:"POTW"},
-    {nome:"JHON ARIAS", id:365, tipo:"POTM"},
-    {nome:"GERARD PIQUE"},
-    {nome:"NICOLAS JACKSON"},
-    {nome:"MARK VAN BOMMEL"},
-    {nome:"ALEXSANDRO"},
-    {nome:"D. CALVERT LEWIN"},
-    {nome:"AGUSTIN GIAY"},
-    
+  // Histórico inicial: ordem das cartas já adicionadas.
+  const initial = [
+    "MIKUNI KENNEDYEGBUS","TOM CAIRNEY","RODRI","JHON ARIAS",
+    "GERARD PIQUE","NICOLAS JACKSON","MARK VAN BOMMEL",
+    "ALEXSANDRO","D. CALVERT LEWIN","AGUSTIN GIAY"
   ];
+  const normalizeName = normalize;
+  const recent = [];
+  const remember = p => {
+    if (!p || !p.nome) return;
+    const name = normalizeName(p.nome);
+    const i = recent.indexOf(name);
+    if (i !== -1) recent.splice(i,1);
+    recent.unshift(name);
+  };
   function renderLatestCards() {
-    if (typeof players === "undefined" || !Array.isArray(players)) return false;
+    if (typeof players === "undefined" || !Array.isArray(players)) return;
     const grid = document.getElementById("featured-grid");
-    if (!grid) return false;
-    const latest = latestCards.map(item => players.find(player =>
-      normalize(player.nome) === normalize(item.nome) &&
-      (item.id == null || Number(player.id) === item.id) &&
-      (!item.tipo || normalize(player.tipo) === normalize(item.tipo))
-    )).filter(Boolean);
-    if (latest.length) grid.innerHTML = latest.slice(0,10).map(player => card(player, true)).join("");
-    return latest.length === latestCards.length;
+    if (!grid) return;
+    const names = [...recent, ...initial.map(normalizeName)];
+    const seen = new Set();
+    const latest = [];
+    for (const name of names) {
+      if (seen.has(name)) continue;
+      seen.add(name);
+      const p = players.find(x => normalizeName(x.nome) === name);
+      if (p) latest.push(p);
+      if (latest.length === 10) break;
+    }
+    if (latest.length) grid.innerHTML = latest.map(p => card(p,true)).join("");
   }
-  if (typeof renderFeatured === "function") {
-    renderFeatured = function() { renderLatestCards(); };
+  // As inclusões incrementais usam players.push. Atualizações de cartas
+  // existentes não alteram a ordem de entrada.
+  if (typeof players !== "undefined" && Array.isArray(players)) {
+    const originalPush = players.push;
+    players.push = function(...items) {
+      const result = originalPush.apply(this, items);
+      items.forEach(remember);
+      return result;
+    };
   }
-  let latestAttempts = 0;
-  function waitForLatest() {
-    if (renderLatestCards() || latestAttempts++ > 180) return;
-    requestAnimationFrame(waitForLatest);
-  }
-  waitForLatest();
+  if (typeof renderFeatured === "function") renderFeatured = renderLatestCards;
+  renderLatestCards();
 })();
