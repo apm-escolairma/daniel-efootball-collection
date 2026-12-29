@@ -1,4 +1,4 @@
-const CACHE='dec-visual-fix-20261229-auto';
+const CACHE='dec-visual-fix-20261229-season';
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 
