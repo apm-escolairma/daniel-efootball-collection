@@ -17,7 +17,7 @@
     `https://secure.espn.com/combiner/i?img=/i/teamlogos/soccer/500/${id}.png`
   ];
   function apply(el, id, key) {
-    const sources = urls(id);
+    const sources = key === "AVISPA FUKUOKA" ? ["https://logo-index.com/wp-content/uploads/2026/06/avispa-fukuoka.svg"] : urls(id);
     let attempt = 0;
     const showNext = () => {
       if (attempt >= sources.length) {
@@ -37,7 +37,7 @@
     document.querySelectorAll(".club-unavailable[data-club], img[data-club]").forEach(el => {
       const key = el.dataset.club;
       const id = badges[key];
-      if (!id || el.dataset.repairing === "1") return;
+      if ((!id && key !== "AVISPA FUKUOKA") || el.dataset.repairing === "1") return;
       if (el.tagName === "IMG" && el.dataset.overrideReady === "1") return;
       el.dataset.repairing = "1";
       let img = el;
