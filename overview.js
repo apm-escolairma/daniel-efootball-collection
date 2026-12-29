@@ -51,7 +51,7 @@
     for (const name of names) {
       if (seen.has(name)) continue;
       seen.add(name);
-      const p = players.find(x => normalizeName(x.nome) === name);
+      const p = name === "RODRI" ? players.find(x => x.id === 366 && normalizeName(x.nome) === name) : players.find(x => normalizeName(x.nome) === name);
       if (p) latest.push(p);
       if (latest.length === 10) break;
     }
@@ -69,4 +69,11 @@
   }
   if (typeof renderFeatured === "function") renderFeatured = renderLatestCards;
   renderLatestCards();
+})();
+
+// Escudo do Mikuni: ampliar apenas o símbolo do clube.
+(() => {
+ const style = document.createElement('style');
+ style.textContent = '.player-card .club-badge[data-club="AVISPA FUKUOKA"],.mini-card .club-badge[data-club="AVISPA FUKUOKA"]{width:28px!important;height:28px!important;flex:0 0 28px!important;object-fit:contain}';
+ document.head.appendChild(style);
 })();
