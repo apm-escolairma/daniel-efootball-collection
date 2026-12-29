@@ -6,5 +6,5 @@
  card=function(p,mini=false){const html=originalCard(p,mini);const tag=label(p);return tag?html.replace('</strong>','</strong>'+tag):html;};
  const originalDetail=playerDetail;
  playerDetail=function(p){const html=originalDetail(p);const tag=label(p);return tag?html.replace('</h2>','</h2>'+tag):html;};
- const style=document.createElement('style');style.textContent='.epic-season{display:block;font-size:0.58rem;line-height:1.3;font-weight:600;opacity:.85;margin:2px 0 5px;letter-spacing:.025em}';document.head.appendChild(style);
+ const style=document.createElement('style');style.textContent='.epic-season{display:block;font-size:0.45rem;line-height:1.15;font-weight:500;opacity:.85;margin:1px 0 4px;letter-spacing:0;}';document.head.appendChild(style);
 })();
