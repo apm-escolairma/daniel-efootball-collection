@@ -1,10 +1,11 @@
-const CACHE='dec-playstyle-filters-3';
+const CACHE='dec-epic-season-1';
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 
 self.addEventListener('activate',e=>e.waitUntil(
   caches.keys()
     .then(keys=>Promise.all(keys.filter(k=>
+      k === 'dec-playstyle-filters-3' ||
       k.startsWith('daniel-efootball-shell-') ||
       (k.startsWith('dec-visual-fix-') && k!==CACHE)
     ).map(k=>caches.delete(k))))
