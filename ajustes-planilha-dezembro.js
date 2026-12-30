@@ -7,6 +7,8 @@
   if(old){old.time='SEM CLUBE';old.liga='SEM LIGA';}
   const existing=players.find(p=>p.nome==='MIKUNI KENNEDYEGBUS');
   if(existing)Object.assign(existing,mikuni);else players.push(mikuni);
+  const denilson=players.find(p=>p.id===88 && p.nome==='DENÍLSON');
+  if(denilson){denilson.time='SÃO PAULO';denilson.liga='BRASILEIRA';}
   if(typeof fillFilters==='function')fillFilters();
   if(typeof updateMetrics==='function')updateMetrics();
   if(typeof renderFeatured==='function')renderFeatured();
