@@ -1,4 +1,4 @@
-const CACHE='dec-visual-fix-20261230-avispa1';
+const CACHE='dec-visual-fix-20261230-flags2';
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 
