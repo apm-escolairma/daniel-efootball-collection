@@ -145,3 +145,6 @@
 .player-card .club-inline>span:last-child,.mini-card .club-inline>span:last-child{text-align:center;}
 .mini-card .country-line{color:#fff;}
 .mini-card.rarity-epico .country-line{color:#000;}
+
+/* Compensa a margem interna do escudo do Avispa Fukuoka */
+.club-badge[data-club="AVISPA FUKUOKA"]{transform:scale(1.45);transform-origin:center;}
