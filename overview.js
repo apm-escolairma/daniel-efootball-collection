@@ -28,9 +28,8 @@
 
   // Histórico inicial: ordem das cartas já adicionadas.
   const initial = [
-    "MIKUNI KENNEDYEGBUS","TOM CAIRNEY","RODRI","JHON ARIAS",
-    "GERARD PIQUE","NICOLAS JACKSON","MARK VAN BOMMEL",
-    "ALEXSANDRO","D. CALVERT LEWIN","AGUSTIN GIAY"
+    "MARTIN BATURINA","RUBEN VARGAS","MIKUNI KENNEDYEGBUS","TOM CAIRNEY","RODRI","JHON ARIAS",
+    "GERARD PIQUE","NICOLAS JACKSON","MARK VAN BOMMEL","ALEXSANDRO"
   ];
   const normalizeName = normalize;
   const recent = [];
