@@ -1,4 +1,4 @@
-const CACHE='dec-visual-fix-20261231-cards';
+const CACHE='dec-visual-fix-20261231-sevilla-order';
 
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 
