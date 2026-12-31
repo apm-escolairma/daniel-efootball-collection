@@ -1,6 +1,7 @@
 // Correção de escudos ingleses com recuperação de imagens que falharam no primeiro carregamento.
 (() => {
   const badges = {
+    "SEVILLA":243,"SEVILLA FC":243,
     "BOURNEMOUTH":349,"AFC BOURNEMOUTH":349,
     "CRYSTAL PALACE":384,
     "LEEDS":357,"LEEDS UNITED":357,
